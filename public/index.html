@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Fitness Wrapped</title>
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="home">
+    <header class="hero">
+      <div class="logo">🏃 Fitness Wrapped</div>
+      <h1>Your year in <span class="grad">sweat</span>.</h1>
+      <p class="lede">Connect your workout history and get a story of your year — your top activities, longest streak, busiest month, and what kind of athlete you really are.</p>
+    </header>
+
+    <section class="sources" id="sources">
+      <button class="source" id="connect-strava">
+        <span class="src-icon strava">S</span>
+        <span class="src-text"><strong>Connect Strava</strong><small id="strava-hint">Pull your activities automatically</small></span>
+      </button>
+
+      <label class="source" for="file-input">
+        <span class="src-icon upload">⇪</span>
+        <span class="src-text"><strong>Upload an export</strong><small>Apple Health, Strava, Garmin, or CSV</small></span>
+        <input id="file-input" type="file" accept=".csv,.xml,.json,.zip" hidden />
+      </label>
+
+      <button class="source" id="try-demo">
+        <span class="src-icon demo">✦</span>
+        <span class="src-text"><strong>Try a demo</strong><small>See it with sample data</small></span>
+      </button>
+    </section>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="ready" class="ready" hidden>
+      <p id="ready-summary"></p>
+      <div class="ready-row">
+        <label>Year
+          <select id="year-select"></select>
+        </label>
+        <label>Units
+          <select id="unit-select">
+            <option value="km">Kilometers</option>
+            <option value="mi">Miles</option>
+          </select>
+        </label>
+      </div>
+      <button id="play" class="cta">▶ Play my Wrapped</button>
+    </section>
+
+    <details class="help">
+      <summary>How do I export my workouts?</summary>
+      <dl>
+        <dt>Apple Health / Apple Watch</dt>
+        <dd>iPhone Health app → profile picture → <em>Export All Health Data</em>. Unzip it and upload <code>export.xml</code>. Big files are fine — they're processed on your device.</dd>
+        <dt>Strava</dt>
+        <dd>strava.com → Settings → My Account → <em>Download or Delete Your Account</em> → Request archive. Upload <code>activities.csv</code> from the zip. (Or use “Connect Strava” if the server is configured.)</dd>
+        <dt>Garmin Connect</dt>
+        <dd>connect.garmin.com → Activities → All Activities → <em>Export CSV</em>.</dd>
+        <dt>Anything else</dt>
+        <dd>A CSV with columns <code>date,type,duration_min,distance_km,calories</code>.</dd>
+      </dl>
+      <p class="privacy">🔒 Uploaded files never leave your browser.</p>
+    </details>
+  </main>
+
+  <div id="story" class="story" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
